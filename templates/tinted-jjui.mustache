@@ -26,7 +26,7 @@
 {{! 2. The default theme files (default_light.toml and default_dark.toml) }}
 {{! }}
 {{! jjui uses STYLE INHERITANCE - more specific selectors inherit from general ones: }}
-{{! Example: "revisions details selected" inherits from "revisions details" → "revisions" → "details selected" → "details" → "selected" }}
+{{! Example: "revisions details:selected" inherits from "revisions details" → "revisions" → "details:selected" → "details" → ":selected" }}
 {{! This means you can define base styles and let inheritance handle specifics. }}
 {{! }}
 {{! This template supports both light and dark Base16/Base24 color schemes with optimal contrast. }}
@@ -64,7 +64,7 @@
 "shortcut"  = { fg = "#{{base0E-hex}}" }
 "matched"   = { fg = "#{{base13-hex}}{{^base13-hex}}{{base0A-hex}}{{/base13-hex}}" }
 "border"    = { fg = "#{{base03-hex}}" }
-"selected"  = { bg = "#{{base01-hex}}", fg = "#{{base05-hex}}", bold = true }
+":selected"  = { bg = "#{{base01-hex}}", fg = "#{{base05-hex}}", bold = true }
 
 {{! ========================================= }}
 {{! Operation-Specific Styles }}
@@ -92,10 +92,10 @@
 "revset completion matched" = { fg = "#{{base13-hex}}{{^base13-hex}}{{base0A-hex}}{{/base13-hex}}", bold = true }
 "revset completion dimmed" = { fg = "#{{base03-hex}}" }
 {{#scheme-is-light-variant}}
-"revset completion selected" = { bg = "#{{base06-hex}}", fg = "#{{base02-hex}}" }
+"revset completion:selected" = { bg = "#{{base06-hex}}", fg = "#{{base02-hex}}" }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"revset completion selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
+"revset completion:selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
 {{/scheme-is-light-variant}}
 
 {{! ========================================= }}
@@ -103,29 +103,29 @@
 {{! ========================================= }}
 "revisions" = { fg = "#{{base05-hex}}" }
 {{#scheme-is-light-variant}}
-"revisions selected" = { bg = "#{{base02-hex}}"}
+"revisions:selected" = { bg = "#{{base02-hex}}"}
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"revisions selected" = { bg = "#{{base01-hex}}"}
+"revisions:selected" = { bg = "#{{base01-hex}}"}
 {{/scheme-is-light-variant}}
 "revisions dimmed" = { fg = "#{{base03-hex}}" }
 {{#scheme-is-light-variant}}
-"revisions details selected" = { bg = "#{{base04-hex}}" }
+"revisions details:selected" = { bg = "#{{base04-hex}}" }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"revisions details selected" = { bg = "#{{base02-hex}}" }
+"revisions details:selected" = { bg = "#{{base02-hex}}" }
 {{/scheme-is-light-variant}}
-"oplog selected" = { bold = true }
+"oplog:selected" = { bold = true }
 
 {{! ========================================= }}
 {{! Evolog (Sub-List View) }}
 {{! ========================================= }}
 "evolog" = { fg = "#{{base05-hex}}" }
 {{#scheme-is-light-variant}}
-"evolog selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}", bold = true }
+"evolog:selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}", bold = true }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"evolog selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}", bold = true }
+"evolog:selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}", bold = true }
 {{/scheme-is-light-variant}}
 
 {{! ========================================= }}
@@ -138,10 +138,10 @@
 "menu dimmed" = { fg = "#{{base03-hex}}" }
 "menu border" = { fg = "#{{base01-hex}}" }
 {{#scheme-is-light-variant}}
-"menu selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
+"menu:selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"menu selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
+"menu:selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
 {{/scheme-is-light-variant}}
 
 {{! ========================================= }}
@@ -165,10 +165,10 @@
 "confirmation dimmed" = { fg = "#{{base03-hex}}" }
 "confirmation border" = { fg = "#{{base12-hex}}{{^base12-hex}}{{base08-hex}}{{/base12-hex}}", bold = true }
 {{#scheme-is-light-variant}}
-"confirmation selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
+"confirmation:selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"confirmation selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
+"confirmation:selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
 {{/scheme-is-light-variant}}
 
 {{! ========================================= }}
@@ -177,10 +177,10 @@
 "undo" = { bg = "#{{base00-hex}}" }
 "undo confirmation dimmed" = { fg = "#{{base03-hex}}" }
 {{#scheme-is-light-variant}}
-"undo confirmation selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
+"undo confirmation:selected" = { bg = "#{{base06-hex}}", fg = "#{{base01-hex}}" }
 {{/scheme-is-light-variant}}
 {{^scheme-is-light-variant}}
-"undo confirmation selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
+"undo confirmation:selected" = { bg = "#{{base02-hex}}", fg = "#{{base05-hex}}" }
 {{/scheme-is-light-variant}}
 
 {{! ========================================= }}
@@ -198,9 +198,9 @@
 {{! ========================================= }}
 {{! These provide better inheritance paths for specific components }}
 "details" = { fg = "#{{base05-hex}}" }
-"details selected" = { bold = true }
+"details:selected" = { bold = true }
 "completion" = { fg = "#{{base05-hex}}" }
-"completion selected" = { bold = true }
+"completion:selected" = { bold = true }
 "rebase" = { bold = true }
 
 {{! ========================================= }}
